@@ -1,7 +1,7 @@
 # Smart Rec
 
 Диктофон с полностью локальной транскрибацией и суммаризацией на устройстве
-(Android 15+, arm64-v8a).
+(Android 12+ / AOSP API 31+, arm64-v8a).
 
 - Распознавание: whisper.cpp (JNI) / sherpa-onnx (AAR) — модели GGUF/CTC на устройстве
 - Суммаризация: локальная LLM через llama.cpp (JNI) или облачный OpenAI-совместимый API
