@@ -22,10 +22,11 @@ android {
 
     defaultConfig {
         applicationId = "ru.mytolm.aidictaphone"
-        minSdk = 35
+        // AOSP 12 (API 31) — целевая платформа Huawei HarmonyOS 4.3
+        minSdk = 31
         targetSdk = 36
-        versionCode = 10
-        versionName = "3.0.2"
+        versionCode = 11
+        versionName = "3.1.0"
         ndk {
             // Только arm64: все целевые телефоны и эмулятор на Apple Silicon — arm64.
             // x86_64 удваивал вес нативных библиотек (whisper+llama+onnx).

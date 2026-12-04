@@ -45,6 +45,10 @@ ExternalProject_Add(llama_ext
     SOURCE_DIR ${LLAMA_SRC}
     BINARY_DIR ${LLAMA_BLD}
     CONFIGURE_COMMAND ${CMAKE_COMMAND} -S ${LLAMA_SRC} -B ${LLAMA_BLD}
+        # ExternalProject не наследует генератор: без явного Ninja CMake на Windows
+        # уходит в Visual Studio/MSBuild и падает на VCTargetsPath
+        -G ${CMAKE_GENERATOR}
+        $<$<STREQUAL:${CMAKE_GENERATOR},Ninja>:-DCMAKE_MAKE_PROGRAM=${CMAKE_MAKE_PROGRAM}>
         -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
         -DANDROID_ABI=${ANDROID_ABI}
         -DANDROID_PLATFORM=${ANDROID_PLATFORM}

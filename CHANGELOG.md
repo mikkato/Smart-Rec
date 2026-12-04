@@ -1,5 +1,20 @@
 # Smart Rec — журнал релизов
 
+## 3.1.0 (vc 11) — поддержка Android 12 (AOSP API 31) / HarmonyOS 4.3
+minSdk снижен 35 → 31: приложение ставится на устройства без Play Services,
+включая Huawei с HarmonyOS 4.3 (оболочка на AOSP 12).
+- Нативная часть (whisper.cpp/llama.cpp, arm64) собрана под `android-31`;
+  варианты CPU GGML выбираются рантайм-детектом, как и раньше.
+- Ветвление поведения по APIlevel не потребовалось: используемые FGS-типы
+  (`microphone`, `dataSync`), каналы уведомлений и runtime-пермисшены живут
+  с API 29+; Dynamic Color уже был за try/catch-фолбэком на бренд-палитру
+  (на HarmonyOS Material You нет — приложение работает на бренд-палитре).
+- Фикс сборки на Windows: ExternalProject llama.cpp не наследовал генератор
+  CMake и падал на MSBuild VCTargetsPath; теперь генератор передаётся явно.
+- targetSdk оставлен 36 — требования Google Play на старых minSdk не влияют,
+  а поведенческие изменения Android 14/15/16 (типы FGS, точные будильники)
+  уже реализованы в 3.0.x.
+
 ## 3.0.2 (vc 10) — гигиена релиза
 Убран тест-лог `LlmTest` (писал в logcat URL LLM-эндпоинта и длину API-ключа).
 R8 `assumenosideeffects`: `Log.v/d/i` вырезаются из release-кода (warn/error остаются).
